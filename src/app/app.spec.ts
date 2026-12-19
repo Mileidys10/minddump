@@ -59,7 +59,7 @@ describe('App Component (T-01.5 Layout, Navegación y Shell)', () => {
 
     const desktopFab = compiled.querySelector('#global-add-btn');
     expect(desktopFab).toBeTruthy();
-    expect(desktopFab?.textContent).toContain('+');
+    expect(desktopFab?.querySelector('svg')).toBeTruthy();
   });
 
   it('debe desplegar el menú de exactamente 4 opciones al hacer click en el botón + (D-02)', () => {

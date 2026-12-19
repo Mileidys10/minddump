@@ -64,8 +64,8 @@ export class App implements OnInit {
     await this.espacioService.loadAll();
     this.notificacionService.iniciarMonitoreo();
 
-    // Si el usuario está autenticado, intentar sincronización inicial en background
-    if (this.authService.isAuthenticated() && this.syncService.isOnline()) {
+    // Si el usuario tiene sesión real de Google, intentar sincronización inicial en segundo plano
+    if (this.authService.isGoogleUser() && this.syncService.isOnline()) {
       setTimeout(() => {
         this.syncService.syncAll().catch(() => {});
       }, 1500);
@@ -76,7 +76,8 @@ export class App implements OnInit {
     return this.router.url.includes('/login');
   }
 
-    getSyncLabel(): string {
+  getSyncLabel(): string {
+    if (!this.authService.isGoogleUser()) return 'Solo en este dispositivo';
     if (!this.syncService.isOnline()) return 'Sin conexión';
     switch (this.syncService.syncStatus()) {
       case 'syncing': return 'Sincronizando...';
@@ -97,6 +98,9 @@ export class App implements OnInit {
   }
 
   getSyncTooltip(): string {
+    if (!this.authService.isGoogleUser()) {
+      return 'Tus datos se guardan solo en este dispositivo (IndexedDB). Inicia sesión con Google para activar la sincronización en la nube.';
+    }
     if (!this.syncService.isOnline()) {
       return 'Sin conexión a internet. Los cambios se guardan localmente en tu dispositivo.';
     }
@@ -112,12 +116,19 @@ export class App implements OnInit {
   }
 
   async onTriggerSync(): Promise<void> {
+    if (!this.authService.isGoogleUser()) return;
     await this.syncService.syncAll();
   }
 
   async onLogout(): Promise<void> {
     await this.authService.logout();
+    this.notaService.espacioActivoId.set(null);
+    this.tareaService.espacioActivoId.set(null);
     this.router.navigate(['/login']);
+  }
+
+  async onReturnToLogin(): Promise<void> {
+    await this.onLogout();
   }
 
   toggleQuickMenu(): void {

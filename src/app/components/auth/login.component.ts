@@ -3,6 +3,14 @@ import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { FirebaseService } from '../../services/firebase.service';
+import { AppInitService } from '../../services/init.service';
+import { EspacioService } from '../../services/espacio.service';
+import { InboxService } from '../../services/inbox.service';
+import { NotaService } from '../../services/nota.service';
+import { TareaService } from '../../services/tarea.service';
+import { EventoService } from '../../services/evento.service';
+import { RecordatorioService } from '../../services/recordatorio.service';
+import { FirestoreSyncService } from '../../services/firestore-sync.service';
 
 @Component({
   selector: 'app-login',
@@ -14,7 +22,7 @@ import { FirebaseService } from '../../services/firebase.service';
         <!-- Brand Header -->
         <div class="brand-badge">
           <span class="status-dot"></span>
-          <span>Cloud Sync &bull; Local-First</span>
+          <span>Nube y Modo Local</span>
         </div>
 
         <div class="brand-icon-wrapper">
@@ -28,7 +36,7 @@ import { FirebaseService } from '../../services/firebase.service';
         </div>
 
         <h1 class="brand-title">MindDump</h1>
-        <p class="brand-subtitle">Capturador cognitivo y sincronizacion de pensamiento</p>
+        <p class="brand-subtitle">Capturador cognitivo y sincronización de pensamiento</p>
 
         <!-- Mensaje de Alerta si hay error -->
         <div *ngIf="authService.authError()" class="alert alert-error">
@@ -49,7 +57,7 @@ import { FirebaseService } from '../../services/firebase.service';
               </svg>
             </span>
             <div class="feature-text">
-              <strong>Offline &bull; Latencia Cero</strong>
+              <strong>Sin conexión &bull; Latencia cero</strong>
               <span>Tus ideas se guardan al instante en tu dispositivo</span>
             </div>
           </div>
@@ -62,7 +70,7 @@ import { FirebaseService } from '../../services/firebase.service';
               </svg>
             </span>
             <div class="feature-text">
-              <strong>Sincronizacion en la Nube</strong>
+              <strong>Sincronización en la Nube</strong>
               <span>Conecta tus notas en tiempo real entre celular y PC</span>
             </div>
           </div>
@@ -81,7 +89,7 @@ import { FirebaseService } from '../../services/firebase.service';
           </div>
         </div>
 
-        <!-- Acciones de Inicio de Sesion -->
+        <!-- Acciones de Inicio de Sesión -->
         <div class="auth-actions">
           <button
             type="button"
@@ -146,7 +154,7 @@ import { FirebaseService } from '../../services/firebase.service';
         </div>
 
         <div class="footer-note">
-          <small>Tus notas se guardan con seguridad local en IndexedDB y se sincronizan via Firebase.</small>
+          <small>Tus notas se guardan con seguridad local en IndexedDB y se sincronizan vía Firebase.</small>
         </div>
       </div>
     </div>
@@ -304,7 +312,7 @@ import { FirebaseService } from '../../services/firebase.service';
     }
 
     .feature-text span {
-      color: #71717a;
+      color: #a1a1aa;
     }
 
     .alert {
@@ -380,7 +388,7 @@ import { FirebaseService } from '../../services/firebase.service';
       display: flex;
       align-items: center;
       margin: 0.35rem 0;
-      color: #52525b;
+      color: #a1a1aa;
       font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -425,7 +433,7 @@ import { FirebaseService } from '../../services/firebase.service';
 
     .footer-note {
       margin-top: 1.5rem;
-      color: #52525b;
+      color: #a1a1aa;
       font-size: 0.74rem;
     }
   `]
@@ -434,21 +442,49 @@ export class LoginComponent {
   readonly authService = inject(AuthService);
   readonly firebaseService = inject(FirebaseService);
   private readonly router = inject(Router);
+  private readonly appInitService = inject(AppInitService);
+  private readonly espacioService = inject(EspacioService);
+  private readonly inboxService = inject(InboxService);
+  private readonly notaService = inject(NotaService);
+  private readonly tareaService = inject(TareaService);
+  private readonly eventoService = inject(EventoService);
+  private readonly recordatorioService = inject(RecordatorioService);
+  private readonly syncService = inject(FirestoreSyncService);
+
+  private async prepararYSincronizarEstadoLocal(): Promise<void> {
+    await this.appInitService.init();
+    this.notaService.espacioActivoId.set(null);
+    this.tareaService.espacioActivoId.set(null);
+    await Promise.all([
+      this.espacioService.loadAll(),
+      this.inboxService.refresh(),
+      this.eventoService.cargarEventos(),
+      this.recordatorioService.loadAll(),
+      this.syncService.refreshPendingCount()
+    ]);
+    await Promise.all([
+      this.notaService.initContext(),
+      this.tareaService.initContext()
+    ]);
+  }
 
   async onLoginGoogle(): Promise<void> {
     const success = await this.authService.loginWithGoogle();
     if (success) {
+      await this.prepararYSincronizarEstadoLocal();
       this.router.navigate(['/inicio']);
     }
   }
 
-  onLoginDemo(): void {
+  async onLoginDemo(): Promise<void> {
     this.authService.loginAsDemo();
+    await this.prepararYSincronizarEstadoLocal();
     this.router.navigate(['/inicio']);
   }
 
-  onContinueGuest(): void {
+  async onContinueGuest(): Promise<void> {
     this.authService.enableOfflineGuestMode();
+    await this.prepararYSincronizarEstadoLocal();
     this.router.navigate(['/inicio']);
   }
 }

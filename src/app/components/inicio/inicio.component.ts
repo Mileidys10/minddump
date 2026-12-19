@@ -43,12 +43,12 @@ import { InboxConvertModalComponent } from '../inbox/inbox-convert-modal.compone
         </div>
       </header>
 
-      <!-- SECCION ACCESOS RAPIDOS -->
+      <!-- SECCIÓN ACCESOS RÁPIDOS -->
       <section class="quick-access-section" id="section-accesos-rapidos">
-        <h2 class="section-title">Accesos Rapidos</h2>
+        <h2 class="section-title">Accesos Rápidos</h2>
         <div class="quick-grid">
           <a routerLink="/inbox" class="quick-card glass" id="quicklink-inbox">
-            <div class="quick-icon-wrap" style="background: rgba(129, 140, 248, 0.12); color: #818cf8;">
+            <div class="quick-icon-wrap" style="background: rgba(129, 140, 248, 0.14); color: var(--accent-indigo-text);">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
             </div>
             <div class="quick-text">
@@ -61,12 +61,12 @@ import { InboxConvertModalComponent } from '../inbox/inbox-convert-modal.compone
           </a>
 
           <a routerLink="/notas" class="quick-card glass" id="quicklink-notas">
-            <div class="quick-icon-wrap" style="background: rgba(251, 191, 36, 0.12); color: #fbbf24;">
+            <div class="quick-icon-wrap" style="background: rgba(245, 158, 11, 0.14); color: var(--accent-amber-text);">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
             </div>
             <div class="quick-text">
               <span class="quick-name">Notas</span>
-              <small>{{ notaService.notas().length }} nota{{ notaService.notas().length === 1 ? '' : 's' }}</small>
+              <small>{{ notasDisponibles().length }} nota{{ notasDisponibles().length === 1 ? '' : 's' }}</small>
             </div>
             <span class="quick-arrow">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
@@ -74,7 +74,7 @@ import { InboxConvertModalComponent } from '../inbox/inbox-convert-modal.compone
           </a>
 
           <a routerLink="/tareas" class="quick-card glass" id="quicklink-tareas">
-            <div class="quick-icon-wrap" style="background: rgba(52, 211, 153, 0.12); color: #34d399;">
+            <div class="quick-icon-wrap" style="background: rgba(16, 185, 129, 0.14); color: var(--accent-emerald-text);">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="m9 12 2 2 4-4"/></svg>
             </div>
             <div class="quick-text">
@@ -87,12 +87,12 @@ import { InboxConvertModalComponent } from '../inbox/inbox-convert-modal.compone
           </a>
 
           <a routerLink="/eventos" class="quick-card glass" id="quicklink-eventos">
-            <div class="quick-icon-wrap" style="background: rgba(56, 189, 248, 0.12); color: #38bdf8;">
+            <div class="quick-icon-wrap" style="background: rgba(14, 165, 233, 0.14); color: var(--accent-sky-text);">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
             </div>
             <div class="quick-text">
               <span class="quick-name">Eventos</span>
-              <small>{{ proximosEventos().length }} proximo{{ proximosEventos().length === 1 ? '' : 's' }}</small>
+              <small>{{ proximosEventos().length }} próximo{{ proximosEventos().length === 1 ? '' : 's' }}</small>
             </div>
             <span class="quick-arrow">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
@@ -101,10 +101,11 @@ import { InboxConvertModalComponent } from '../inbox/inbox-convert-modal.compone
         </div>
       </section>
 
-      <!-- RESUMEN DE INFORMACION -->
+      <!-- RESUMEN DE INFORMACIÓN -->
       <div class="dashboard-columns">
-        <!-- Columna 1: Tareas Pendientes y En Progreso -->
-        <section class="summary-section" id="section-tareas-pendientes">
+        <!-- Columna 1: Tareas Activas y Notas Recientes -->
+        <div class="primary-columns">
+          <section class="summary-section" id="section-tareas-pendientes">
           <div class="section-header">
             <div class="header-left">
               <span class="section-icon-box">
@@ -148,7 +149,7 @@ import { InboxConvertModalComponent } from '../inbox/inbox-convert-modal.compone
                     @if (getFechaLimite(tarea); as fl) {
                       <div class="item-date" [class.vencida]="isVencida(tarea)">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                        Limite: {{ formatFecha(fl) }}
+                        Límite: {{ formatFecha(fl) }}
                         @if (isVencida(tarea)) {
                           <span class="vencida-badge">Vencida</span>
                         }
@@ -170,26 +171,86 @@ import { InboxConvertModalComponent } from '../inbox/inbox-convert-modal.compone
                   <path d="m9 12 2 2 4-4"/>
                 </svg>
               </div>
-              <h3>Todas las tareas al dia</h3>
-              <p>No tienes tareas pendientes ni en progreso. Tu backlog de actividades esta completamente despejado.</p>
+              <h3>¡Todo al día!</h3>
+              <p>No tienes tareas pendientes ni en progreso. Tu lista de actividades está completamente despejada.</p>
               <a routerLink="/tareas" class="empty-action-link">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                 Crear nueva tarea
               </a>
             </div>
           }
-        </section>
+          </section>
 
-        <!-- Columna 2: Proximos Eventos y Capturas Recientes -->
+          <!-- Subsección: Notas Recientes (equilibra la columna izquierda) -->
+          <section class="summary-section" id="section-notas-recientes">
+            <div class="section-header">
+              <div class="header-left">
+                <span class="section-icon-box">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                </span>
+                <h2 class="section-title">Notas Recientes</h2>
+                <span class="count-pill">{{ notasRecientes().length }}</span>
+              </div>
+              <a routerLink="/notas" class="section-link" id="link-ver-todas-notas">
+                <span>Ver notas</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </a>
+            </div>
+
+            @if (notasRecientes().length > 0) {
+              <div class="items-list" id="dashboard-notas-list">
+                @for (nota of notasRecientes(); track nota.id) {
+                  <a routerLink="/notas" class="item-card glass clickable" [id]="'dashboard-nota-item-' + nota.id">
+                    <div class="item-main">
+                      <div class="item-header">
+                        @if (nota.categoria) {
+                          <span class="state-tag">{{ nota.categoria }}</span>
+                        }
+                        @if (getEspacio(nota.espacioId); as esp) {
+                          <span class="space-tag" [style.color]="esp.color">
+                            <span class="space-dot" [style.background-color]="esp.color"></span>
+                            {{ esp.nombre }}
+                          </span>
+                        }
+                      </div>
+                      <h3 class="item-title">{{ nota.titulo }}</h3>
+                      @if (nota.contenido) {
+                        <p class="item-desc">{{ recortarTexto(nota.contenido, 85) }}</p>
+                      }
+                    </div>
+                    <span class="item-action-hint">
+                      <span>Abrir</span>
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+                    </span>
+                  </a>
+                }
+              </div>
+            } @else {
+              <div class="empty-section-state glass" id="empty-notas">
+                <div class="empty-icon-wrap">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+                </div>
+                <h3>Sin notas registradas</h3>
+                <p>Documenta apuntes, resúmenes y referencias en tus espacios de trabajo.</p>
+                <a routerLink="/notas" class="empty-action-link">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  Crear nota
+                </a>
+              </div>
+            }
+          </section>
+        </div>
+
+        <!-- Columna 2: Próximos Eventos y Capturas Recientes -->
         <div class="secondary-columns">
-          <!-- Subseccion: Proximos Eventos -->
+          <!-- Subsección: Próximos Eventos -->
           <section class="summary-section" id="section-proximos-eventos">
             <div class="section-header">
               <div class="header-left">
                 <span class="section-icon-box">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                 </span>
-                <h2 class="section-title">Proximos Eventos</h2>
+                <h2 class="section-title">Próximos Eventos</h2>
                 <span class="count-pill">{{ proximosEventos().length }}</span>
               </div>
               <a routerLink="/eventos" class="section-link" id="link-ver-todos-eventos">
@@ -243,7 +304,7 @@ import { InboxConvertModalComponent } from '../inbox/inbox-convert-modal.compone
                   </svg>
                 </div>
                 <h3>Sin eventos programados</h3>
-                <p>No hay eventos proximos en tu agenda para hoy ni dias posteriores.</p>
+                <p>No hay eventos próximos en tu agenda para hoy ni días posteriores.</p>
                 <a routerLink="/eventos" class="empty-action-link">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                   Agendar evento
@@ -306,11 +367,11 @@ import { InboxConvertModalComponent } from '../inbox/inbox-convert-modal.compone
                     <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>
                   </svg>
                 </div>
-                <h3>Inbox despejado</h3>
-                <p>No tienes capturas pendientes de organizar. Todo tu flujo mental esta clasificado.</p>
+                <h3>¡Inbox despejado!</h3>
+                <p>No tienes capturas pendientes de organizar. Todo tu flujo mental está clasificado.</p>
                 <a routerLink="/inbox" class="empty-action-link">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                  Captura rapida
+                  Captura rápida
                 </a>
               </div>
             }
@@ -506,10 +567,10 @@ import { InboxConvertModalComponent } from '../inbox/inbox-convert-modal.compone
       color: var(--text-primary, #f4f4f5);
     }
 
-    /* Columnas de Resumen */
+    /* Columnas de Resumen Equilibradas */
     .dashboard-columns {
       display: grid;
-      grid-template-columns: 1.18fr 0.82fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 24px;
       align-items: start;
     }
@@ -521,10 +582,12 @@ import { InboxConvertModalComponent } from '../inbox/inbox-convert-modal.compone
       }
     }
 
+    .primary-columns,
     .secondary-columns {
       display: flex;
       flex-direction: column;
       gap: 24px;
+      min-width: 0;
     }
 
     .summary-section {
@@ -655,13 +718,13 @@ import { InboxConvertModalComponent } from '../inbox/inbox-convert-modal.compone
     }
 
     .item-date.vencida {
-      color: #f43f5e;
+      color: var(--accent-rose-text);
       font-weight: 600;
     }
 
     .vencida-badge {
-      background: rgba(244, 63, 94, 0.15);
-      color: #fb7185;
+      background: var(--accent-terracotta-subtle);
+      color: var(--accent-rose-text);
       padding: 1px 6px;
       border-radius: 4px;
       font-size: 0.7rem;
@@ -701,37 +764,37 @@ import { InboxConvertModalComponent } from '../inbox/inbox-convert-modal.compone
 
     .prio-urgente {
       background: rgba(244, 63, 94, 0.12);
-      color: #fb7185;
+      color: var(--accent-rose-text);
       border: 1px solid rgba(244, 63, 94, 0.25);
     }
-    .prio-urgente .prio-dot { background: #fb7185; }
+    .prio-urgente .prio-dot { background: var(--accent-rose-text); }
 
     .prio-normal {
       background: rgba(245, 158, 11, 0.12);
-      color: #fbbf24;
+      color: var(--accent-amber-text);
       border: 1px solid rgba(245, 158, 11, 0.25);
     }
-    .prio-normal .prio-dot { background: #fbbf24; }
+    .prio-normal .prio-dot { background: var(--accent-amber-text); }
 
     .prio-baja {
       background: rgba(16, 185, 129, 0.12);
-      color: #34d399;
+      color: var(--accent-emerald-text);
       border: 1px solid rgba(16, 185, 129, 0.25);
     }
-    .prio-baja .prio-dot { background: #34d399; }
+    .prio-baja .prio-dot { background: var(--accent-emerald-text); }
 
     .state-tag {
       font-size: 0.72rem;
       font-weight: 600;
       padding: 2px 8px;
       border-radius: 6px;
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-secondary, #a1a1aa);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: var(--primary-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
     }
 
-    .state-pendiente { color: #fbbf24; }
-    .state-en-progreso { color: #38bdf8; }
+    .state-pendiente { color: var(--accent-amber-text); }
+    .state-en-progreso { color: var(--accent-sky-text); }
 
     .space-tag {
       font-size: 0.75rem;
@@ -753,9 +816,9 @@ import { InboxConvertModalComponent } from '../inbox/inbox-convert-modal.compone
       gap: 5px;
       font-size: 0.76rem;
       font-weight: 500;
-      color: #38bdf8;
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.2);
+      color: var(--accent-sky-text);
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px solid rgba(14, 165, 233, 0.25);
       padding: 2px 8px;
       border-radius: 6px;
     }
@@ -785,8 +848,8 @@ import { InboxConvertModalComponent } from '../inbox/inbox-convert-modal.compone
     }
 
     .inbox-item-card:hover .btn-convert-hint {
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
+      background: var(--bg-surface-hover);
+      color: var(--text-primary);
     }
 
     /* Estados Vacios Ejecutivos */
@@ -887,6 +950,17 @@ export class InicioComponent implements OnInit {
   });
 
   readonly todasLasTareas = signal<Tarea[]>([]);
+  readonly todasLasNotas = signal<Nota[]>([]);
+
+  readonly notasDisponibles = computed(() => {
+    return this.todasLasNotas().length > 0 ? this.todasLasNotas() : this.notaService.notas();
+  });
+
+  readonly notasRecientes = computed(() => {
+    return [...this.notasDisponibles()]
+      .sort((a, b) => new Date(b.fechaActualizacion || b.fechaCreacion).getTime() - new Date(a.fechaActualizacion || a.fechaCreacion).getTime())
+      .slice(0, 3);
+  });
 
   // Criterio 2: Tareas Pendiente o En progreso ordenadas por prioridad y fecha limite
   readonly tareasPendientes = computed(() => {
@@ -945,10 +1019,20 @@ export class InicioComponent implements OnInit {
     }
   }
 
+  async cargarNotas(): Promise<void> {
+    try {
+      const list = await this.notaService.getAll();
+      this.todasLasNotas.set(list);
+    } catch {
+      this.todasLasNotas.set([]);
+    }
+  }
+
   async ngOnInit(): Promise<void> {
     await Promise.all([
       this.inboxService.refresh(),
       this.cargarTareas(),
+      this.cargarNotas(),
       this.eventoService.cargarEventos(),
       this.espacioService.loadAll()
     ]);
@@ -981,7 +1065,7 @@ export class InicioComponent implements OnInit {
   formatFecha(fechaIso: string): string {
     try {
       const d = new Date(fechaIso);
-      return isNaN(d.getTime()) ? '' : d.toLocaleDateString('es-ES', { day: '2-digit', month: 'short' });
+      return isNaN(d.getTime()) ? '' : d.toLocaleDateString('es-CO', { day: '2-digit', month: 'short' });
     } catch {
       return '';
     }
@@ -990,7 +1074,7 @@ export class InicioComponent implements OnInit {
   formatFechaHora(fechaIso: string): string {
     try {
       const d = new Date(fechaIso);
-      return isNaN(d.getTime()) ? '' : d.toLocaleDateString('es-ES', {
+      return isNaN(d.getTime()) ? '' : d.toLocaleDateString('es-CO', {
         day: '2-digit',
         month: 'short',
         hour: '2-digit',
@@ -1114,7 +1198,7 @@ export class InicioComponent implements OnInit {
     await this.notaService.create(event.nota);
     await this.inboxService.marcarOrganizado(event.itemId);
     this.cerrarConvertInbox();
-    await this.inboxService.refresh();
+    await Promise.all([this.inboxService.refresh(), this.cargarNotas()]);
   }
 
   async convertirCapturaATarea(event: { itemId: number; tarea: TareaCreateDto }): Promise<void> {

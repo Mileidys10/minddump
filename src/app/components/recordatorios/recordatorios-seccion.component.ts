@@ -42,7 +42,7 @@ import { Recordatorio } from '../../models';
       <div class="r08-notice">
         <span class="notice-icon">ℹ️</span>
         <span class="notice-text">
-          Las notificaciones se emiten mientras la app esté abierta o en segundo plano activo (Regla R-08).
+          Las notificaciones se emiten mientras la app esté abierta o en segundo plano activo.
         </span>
       </div>
 
@@ -288,9 +288,9 @@ import { Recordatorio } from '../../models';
     }
     .btn-save {
       padding: 6px 14px; border-radius: 6px; font-size: 0.82rem; font-weight: 600;
-      background: var(--primary, #6366f1); color: #fff; border: none; cursor: pointer;
+      background: var(--primary); color: var(--primary-contrast); border: none; cursor: pointer;
     }
-    .btn-save:hover { background: #4f46e5; }
+    .btn-save:hover { background: var(--primary-hover); color: var(--primary-contrast); }
     .recordatorios-list { display: flex; flex-direction: column; gap: 8px; }
     .recordatorio-card {
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
@@ -503,7 +503,7 @@ export class RecordatoriosSeccionComponent implements OnInit, OnChanges {
   formatFecha(fechaIso: string): string {
     try {
       const d = new Date(fechaIso);
-      return isNaN(d.getTime()) ? fechaIso : d.toLocaleString();
+      return isNaN(d.getTime()) ? fechaIso : d.toLocaleString('es-CO');
     } catch {
       return fechaIso;
     }

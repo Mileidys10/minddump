@@ -172,7 +172,7 @@ export const PALETA_COLORES_ESPACIOS = [
     }
     .btn-secondary:hover { background: rgba(255, 255, 255, 0.1); color: var(--text-primary); }
     .btn-primary {
-      background: var(--primary); color: white; box-shadow: 0 2px 10px var(--primary-glow);
+      background: var(--primary); color: var(--primary-contrast); box-shadow: var(--shadow-sm);
     }
     .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
     .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }

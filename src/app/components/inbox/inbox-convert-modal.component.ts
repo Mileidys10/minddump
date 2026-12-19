@@ -273,7 +273,7 @@ export type DestinoConversion = 'nota' | 'tarea';
     }
     .btn-secondary:hover { background: rgba(255, 255, 255, 0.15); color: var(--text-primary); }
     .btn-primary {
-      background: var(--primary, #6366f1); color: #fff;
+      background: var(--primary); color: var(--primary-contrast);
     }
     .btn-primary:hover:not(:disabled) {
       background: #4f46e5; box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);

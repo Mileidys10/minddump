@@ -20,6 +20,10 @@ export function generateSyncId(): string {
   });
 }
 
+export const LOCAL_DB_NAME = 'minddump_db';
+export const DEMO_DB_NAME = 'minddump_demo_db';
+export type DatabaseMode = 'local' | 'demo';
+
 export class MindDumpDatabase extends Dexie {
   espacios!: Table<Espacio, number>;
   inbox!: Table<InboxItem, number>;
@@ -28,8 +32,8 @@ export class MindDumpDatabase extends Dexie {
   eventos!: Table<Evento, number>;
   recordatorios!: Table<Recordatorio, number>;
 
-  constructor() {
-    super('minddump_db');
+  constructor(dbName: string = LOCAL_DB_NAME) {
+    super(dbName);
 
     // Versión 1 original
     this.version(1).stores({
@@ -74,10 +78,32 @@ export class MindDumpDatabase extends Dexie {
   providedIn: 'root'
 })
 export class DatabaseService {
-  readonly db: MindDumpDatabase;
+  private readonly instances = new Map<DatabaseMode, MindDumpDatabase>();
+  private activeMode: DatabaseMode;
 
   constructor() {
-    this.db = new MindDumpDatabase();
+    const isDemo =
+      typeof localStorage !== 'undefined' &&
+      localStorage.getItem('minddump_demo_user') !== null;
+    this.activeMode = isDemo ? 'demo' : 'local';
+  }
+
+  get mode(): DatabaseMode {
+    return this.activeMode;
+  }
+
+  setMode(mode: DatabaseMode): void {
+    this.activeMode = mode;
+  }
+
+  get db(): MindDumpDatabase {
+    let instance = this.instances.get(this.activeMode);
+    if (!instance) {
+      const dbName = this.activeMode === 'demo' ? DEMO_DB_NAME : LOCAL_DB_NAME;
+      instance = new MindDumpDatabase(dbName);
+      this.instances.set(this.activeMode, instance);
+    }
+    return instance;
   }
 
   get espacios(): Table<Espacio, number> {

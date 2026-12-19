@@ -76,11 +76,12 @@ describe('InicioComponent (T-10.1 & T-10.2 Dashboard MVP)', () => {
     });
     espacioServiceSpy.loadAll.and.resolveTo([]);
 
-    notaServiceSpy = jasmine.createSpyObj('NotaService', ['create', 'refresh'], {
+    notaServiceSpy = jasmine.createSpyObj('NotaService', ['create', 'refresh', 'getAll'], {
       notas: notasSignal
     });
     notaServiceSpy.create.and.resolveTo(dummyNota);
     notaServiceSpy.refresh.and.resolveTo();
+    notaServiceSpy.getAll.and.resolveTo([]);
 
     await TestBed.configureTestingModule({
       imports: [InicioComponent],

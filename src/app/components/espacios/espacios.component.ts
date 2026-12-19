@@ -146,7 +146,7 @@ import { EspacioDeleteModalComponent } from './espacio-delete-modal.component';
     .view-subtitle { color: var(--text-secondary); margin-top: 6px; font-size: 0.95rem; }
     .btn-create-espacio {
       padding: 10px 18px; border-radius: var(--radius-md); font-size: 0.92rem; font-weight: 600;
-      background: var(--primary); color: white; display: inline-flex; align-items: center;
+      background: var(--primary); color: var(--primary-contrast); display: inline-flex; align-items: center;
       gap: 8px; box-shadow: 0 4px 14px var(--primary-glow); transition: background var(--transition-fast), transform var(--transition-fast);
     }
     .btn-create-espacio:hover { background: var(--primary-hover); transform: translateY(-2px); }
@@ -159,7 +159,7 @@ import { EspacioDeleteModalComponent } from './espacio-delete-modal.component';
     .feedback-banner.error { background: rgba(244, 63, 94, 0.15); border: 1px solid rgba(244, 63, 94, 0.3); color: #fb7185; }
     .btn-dismiss { color: inherit; padding: 2px 6px; font-size: 0.9rem; }
     .spaces-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 20px;
     }
     .space-card {
       padding: 22px; border-radius: var(--radius-lg); border-left: 5px solid var(--primary);
@@ -303,7 +303,7 @@ export class EspaciosComponent implements OnInit {
   formatDate(isoString?: string): string {
     if (!isoString) return '';
     const date = new Date(isoString);
-    return date.toLocaleDateString('es-ES', { day: '2-digit', month: 'short' });
+    return date.toLocaleDateString('es-CO', { day: '2-digit', month: 'short' });
   }
 
   private showFeedback(message: string, type: 'success' | 'error'): void {

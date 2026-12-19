@@ -109,7 +109,7 @@ export class FirestoreSyncService {
 
     window.addEventListener('online', () => {
       this.isOnline.set(true);
-      if (this.authService.isAuthenticated()) {
+      if (this.authService.isGoogleUser()) {
         this.syncAll();
       }
     });
@@ -341,17 +341,12 @@ export class FirestoreSyncService {
       return false;
     }
 
-    // Modo demo o invitado local: sincronización fluida simulada 100% offline
+    // Modo demo o invitado local: no simular sincronización en la nube
     if (this.authService.isDemoUser() || this.authService.isOfflineGuest() || !this.authService.isGoogleUser()) {
-      this.syncStatus.set('syncing');
-      await new Promise(r => setTimeout(r, 400));
-      const now = new Date().toISOString();
-      this.saveLastSyncTime(now);
       this.pendingCount.set(0);
-      this.syncStatus.set('synced');
+      this.syncStatus.set('idle');
       this.errorMessage.set(null);
-      this.syncRevision.update(r => r + 1);
-      return true;
+      return false;
     }
 
     const firestore = this.firebaseService.getFirestore();

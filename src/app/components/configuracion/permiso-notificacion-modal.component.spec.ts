@@ -25,13 +25,13 @@ describe('PermisoNotificacionModalComponent (T-07.2)', () => {
     expect(modal).toBeNull();
   });
 
-  it('debe mostrar la explicación previa y la limitación R-08 si visible es true', () => {
+  it('debe mostrar la explicación previa sobre notificaciones locales si visible es true', () => {
     component.visible = true;
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
 
     expect(compiled.textContent).toContain('¿Activar notificaciones?');
-    expect(compiled.textContent).toContain('Limitación del MVP (Regla R-08)');
+    expect(compiled.textContent).toContain('Aviso sobre notificaciones locales:');
     expect(compiled.textContent).toContain('Las notificaciones locales funcionan mientras la aplicación esté abierta');
     expect(compiled.textContent).toContain('Activar notificaciones');
   });

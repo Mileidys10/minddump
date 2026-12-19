@@ -9,6 +9,7 @@ import {
   User
 } from 'firebase/auth';
 import { FirebaseService } from './firebase.service';
+import { DatabaseService } from '../repositories/database.service';
 
 export interface AuthUser {
   uid: string;
@@ -20,14 +21,16 @@ export interface AuthUser {
 
 const STORAGE_KEY_OFFLINE_GUEST = 'minddump_offline_guest_mode';
 const STORAGE_KEY_DEMO_USER = 'minddump_demo_user';
+const STORAGE_KEY_DEMO_CLEARED = 'minddump_demo_cleared';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
   private readonly firebaseService = inject(FirebaseService);
+  private readonly dbService = inject(DatabaseService);
 
-  readonly currentUser = signal<AuthUser | null>(null);
+  readonly currentUser = signal<AuthUser | null>(this.loadSavedDemoUser());
   readonly isOfflineGuest = signal<boolean>(this.checkOfflineGuest());
   readonly isLoading = signal<boolean>(true);
   readonly authError = signal<string | null>(null);
@@ -57,7 +60,18 @@ export class AuthService {
   }
 
   private checkOfflineGuest(): boolean {
-    return localStorage.getItem(STORAGE_KEY_OFFLINE_GUEST) === 'true';
+    return typeof localStorage !== 'undefined' && localStorage.getItem(STORAGE_KEY_OFFLINE_GUEST) === 'true';
+  }
+
+  private loadSavedDemoUser(): AuthUser | null {
+    if (typeof localStorage === 'undefined') return null;
+    const savedDemo = localStorage.getItem(STORAGE_KEY_DEMO_USER);
+    if (!savedDemo) return null;
+    try {
+      return JSON.parse(savedDemo) as AuthUser;
+    } catch {
+      return null;
+    }
   }
 
   private initAuthListener(): void {
@@ -88,6 +102,7 @@ export class AuthService {
               photoURL: user.photoURL,
               isAnonymous: user.isAnonymous
             };
+            this.dbService.setMode('local');
             this.currentUser.set(authUser);
             this.isOfflineGuest.set(false);
             localStorage.removeItem(STORAGE_KEY_OFFLINE_GUEST);
@@ -95,7 +110,7 @@ export class AuthService {
           }
         })
         .catch(err => {
-          console.warn('[AuthService] Error al procesar retorno de redireccion:', err);
+          console.warn('[AuthService] Error al procesar retorno de redirección:', err);
         });
     }
 
@@ -110,6 +125,7 @@ export class AuthService {
             photoURL: user.photoURL,
             isAnonymous: user.isAnonymous
           };
+          this.dbService.setMode('local');
           this.currentUser.set(authUser);
           this.isOfflineGuest.set(false);
           localStorage.removeItem(STORAGE_KEY_OFFLINE_GUEST);
@@ -118,18 +134,21 @@ export class AuthService {
           const savedDemo = localStorage.getItem(STORAGE_KEY_DEMO_USER);
           if (savedDemo) {
             try {
+              this.dbService.setMode('demo');
               this.currentUser.set(JSON.parse(savedDemo));
             } catch {
+              this.dbService.setMode('local');
               this.currentUser.set(null);
             }
           } else {
+            this.dbService.setMode('local');
             this.currentUser.set(null);
           }
         }
         this.isLoading.set(false);
       },
       error => {
-        console.warn('[AuthService] Error en listener de autenticacion:', error);
+        console.warn('[AuthService] Error en listener de autenticación:', error);
         this.authError.set(error.message);
         this.isLoading.set(false);
       }
@@ -142,7 +161,7 @@ export class AuthService {
 
     const auth = this.firebaseService.getAuth();
     if (!auth) {
-      this.authError.set('Firebase no esta inicializado. Revisa la configuracion en Configuracion.');
+      this.authError.set('Firebase no está inicializado. Revisa los ajustes en Configuración.');
       this.isLoading.set(false);
       return false;
     }
@@ -161,6 +180,7 @@ export class AuthService {
         isAnonymous: user.isAnonymous
       };
 
+      this.dbService.setMode('local');
       this.currentUser.set(authUser);
       this.isOfflineGuest.set(false);
       localStorage.removeItem(STORAGE_KEY_OFFLINE_GUEST);
@@ -168,9 +188,9 @@ export class AuthService {
       this.isLoading.set(false);
       return true;
     } catch (err: any) {
-      console.warn('[AuthService] Error al iniciar sesion con Google:', err);
+      console.warn('[AuthService] Error al iniciar sesión con Google:', err);
 
-      // Si el navegador movil bloqueo el popup, intentar redireccion automaticamente
+      // Si el navegador móvil bloqueó el popup, intentar redirección automáticamente
       if (err.code === 'auth/popup-blocked') {
         try {
           const provider = new GoogleAuthProvider();
@@ -178,21 +198,21 @@ export class AuthService {
           await signInWithRedirect(auth, provider);
           return true;
         } catch (redirectErr: any) {
-          this.authError.set(redirectErr.message || 'Error en redireccion de Google.');
+          this.authError.set(redirectErr.message || 'Error en redirección de Google.');
           this.isLoading.set(false);
           return false;
         }
       }
 
-      let mensaje = 'Error al iniciar sesion con Google.';
+      let mensaje = 'Error al iniciar sesión con Google.';
       if (err.code === 'auth/popup-closed-by-user') {
-        mensaje = 'La ventana de inicio de sesion fue cerrada.';
+        mensaje = 'La ventana de inicio de sesión fue cerrada.';
       } else if (err.code === 'auth/cancelled-popup-request') {
-        mensaje = 'Solicitud de autenticacion cancelada.';
+        mensaje = 'Solicitud de autenticación cancelada.';
       } else if (err.code === 'auth/configuration-not-found') {
-        mensaje = 'La autenticacion de Google aun no esta activada en tu consola de Firebase. Activala en Authentication > Comenzar > Google > Habilitar. Mientras tanto, puedes ingresar con \"Continuar como Estudiante U\" o \"Sin cuenta\".';
+        mensaje = 'La autenticación de Google aún no está activada en tu consola de Firebase. Actívala en Authentication > Comenzar > Google > Habilitar. Mientras tanto, puedes ingresar con "Modo Demo (Estudiante U)" o "Modo Local".';
       } else if (err.code === 'auth/api-key-not-valid' || err.code === 'auth/invalid-api-key') {
-        mensaje = 'La clave API de Firebase es de prueba o no es valida. Configura tu proyecto real en Configuracion.';
+        mensaje = 'La clave API de Firebase es de prueba o no es válida. Configura tu proyecto real en Configuración.';
       } else if (err.message) {
         mensaje = err.message;
       }
@@ -204,7 +224,7 @@ export class AuthService {
   }
 
   /**
-   * Permite inicio de sesion rapido en modo demo/pruebas locales
+   * Permite inicio de sesión rápido en modo demo/pruebas locales
    */
   loginAsDemo(email: string = 'estudiante@universidad.edu.co', nombre: string = 'Estudiante U'): void {
     const demoUser: AuthUser = {
@@ -214,6 +234,8 @@ export class AuthService {
       photoURL: null,
       isAnonymous: false
     };
+    this.dbService.setMode('demo');
+    localStorage.removeItem(STORAGE_KEY_DEMO_CLEARED);
     this.currentUser.set(demoUser);
     this.isOfflineGuest.set(false);
     localStorage.setItem(STORAGE_KEY_DEMO_USER, JSON.stringify(demoUser));
@@ -225,6 +247,7 @@ export class AuthService {
    * Permite usar la app en modo local sin cuenta
    */
   enableOfflineGuestMode(): void {
+    this.dbService.setMode('local');
     this.isOfflineGuest.set(true);
     this.currentUser.set(null);
     localStorage.setItem(STORAGE_KEY_OFFLINE_GUEST, 'true');
@@ -239,9 +262,10 @@ export class AuthService {
       try {
         await signOut(auth);
       } catch (err) {
-        console.warn('[AuthService] Error al cerrar sesion en Firebase:', err);
+        console.warn('[AuthService] Error al cerrar sesión en Firebase:', err);
       }
     }
+    this.dbService.setMode('local');
     this.currentUser.set(null);
     this.isOfflineGuest.set(false);
     localStorage.removeItem(STORAGE_KEY_OFFLINE_GUEST);

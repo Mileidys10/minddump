@@ -50,16 +50,16 @@ describe('LoginComponent (C-02 & E-12)', () => {
     expect(guestBtn).toBeTruthy();
   });
 
-  it('debe iniciar sesión en modo Demo y navegar a /inicio al pulsar el botón', () => {
-    component.onLoginDemo();
+  it('debe iniciar sesión en modo Demo y navegar a /inicio al pulsar el botón', async () => {
+    await component.onLoginDemo();
 
     expect(authService.isAuthenticated()).toBeTrue();
     expect(authService.currentUser()?.displayName).toBe('Estudiante U');
     expect(router.navigate).toHaveBeenCalledWith(['/inicio']);
   });
 
-  it('debe activar el Modo Local sin cuenta y navegar a /inicio al pulsar el botón', () => {
-    component.onContinueGuest();
+  it('debe activar el Modo Local sin cuenta y navegar a /inicio al pulsar el botón', async () => {
+    await component.onContinueGuest();
 
     expect(authService.isOfflineGuest()).toBeTrue();
     expect(authService.isAuthenticated()).toBeTrue();

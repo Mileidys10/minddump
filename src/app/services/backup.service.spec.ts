@@ -71,6 +71,6 @@ describe('BackupService', () => {
   it('debe rechazar un JSON malformado con error amigable', async () => {
     const resultado = await service.restaurarBackup('{ jsonInvalido ');
     expect(resultado.exito).toBeFalse();
-    expect(resultado.mensaje).toContain('no es un JSON valido');
+    expect(resultado.mensaje).toContain('no es un JSON válido');
   });
 });

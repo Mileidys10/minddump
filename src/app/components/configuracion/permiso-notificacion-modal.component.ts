@@ -29,7 +29,7 @@ import { CommonModule } from '@angular/common';
             <div class="info-callout">
               <div class="callout-icon">ℹ️</div>
               <div class="callout-content">
-                <strong>Limitación del MVP (Regla R-08):</strong>
+                <strong>Aviso sobre notificaciones locales:</strong>
                 <p>
                   Las notificaciones locales funcionan mientras la aplicación esté abierta o en segundo plano en tu navegador/dispositivo. Para alertas con la app totalmente cerrada se requerirá infraestructura en la nube en fases posteriores.
                 </p>
@@ -114,8 +114,8 @@ import { CommonModule } from '@angular/common';
     }
     .btn-secondary { background: rgba(255, 255, 255, 0.08); color: var(--text-secondary); }
     .btn-secondary:hover { background: rgba(255, 255, 255, 0.15); color: var(--text-primary); }
-    .btn-primary { background: var(--primary, #6366f1); color: #fff; }
-    .btn-primary:hover { background: #4f46e5; box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35); }
+    .btn-primary { background: var(--primary); color: var(--primary-contrast); }
+    .btn-primary:hover { background: var(--primary-hover); color: var(--primary-contrast); box-shadow: var(--shadow-sm); }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     @keyframes scaleUp { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
   `]

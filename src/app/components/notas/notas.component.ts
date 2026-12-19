@@ -156,7 +156,7 @@ import { NotaDeleteModalComponent } from './nota-delete-modal.component';
             @if (categoriaSeleccionada()) {
               No hay notas con la categoría <strong>«{{ categoriaSeleccionada() }}»</strong> en este espacio.
             } @else {
-              Aún no has creado notas en este espacio. Las notas creadas sin espacio asignado no se muestran aquí y son accesibles solo vía <strong>Búsqueda Global</strong> (R-07).
+              Aún no has creado notas en este espacio. Las notas creadas sin espacio asignado no se muestran aquí y son accesibles solo vía <strong>Búsqueda Global</strong>.
             }
           </p>
           <button type="button" class="btn-create-prompt" (click)="openCreateModal()">
@@ -226,7 +226,7 @@ import { NotaDeleteModalComponent } from './nota-delete-modal.component';
     .space-dropdown option { background: var(--bg-surface); color: var(--text-primary); }
     .btn-create-nota {
       padding: 10px 18px; border-radius: var(--radius-md); font-size: 0.92rem; font-weight: 600;
-      background: var(--primary); color: white; display: inline-flex; align-items: center;
+      background: var(--primary); color: var(--primary-contrast); display: inline-flex; align-items: center;
       gap: 8px; box-shadow: 0 4px 14px var(--primary-glow);
       transition: background var(--transition-fast), transform var(--transition-fast);
     }
@@ -256,7 +256,7 @@ import { NotaDeleteModalComponent } from './nota-delete-modal.component';
       font-weight: 600;
     }
     .notas-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 20px;
     }
     .nota-card {
       padding: 22px; border-radius: var(--radius-lg); display: flex;
@@ -446,7 +446,7 @@ export class NotasComponent implements OnInit {
   formatDate(isoString?: string): string {
     if (!isoString) return '';
     const date = new Date(isoString);
-    return date.toLocaleDateString('es-ES', { day: '2-digit', month: 'short' });
+    return date.toLocaleDateString('es-CO', { day: '2-digit', month: 'short' });
   }
 
   private showFeedback(message: string, type: 'success' | 'error'): void {

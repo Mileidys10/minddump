@@ -77,16 +77,16 @@
 }
 
 .nav-item:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--primary-subtle);
   color: var(--text-primary);
   transform: translateX(2px);
 }
 
 .nav-item.active {
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--primary, #f4f4f5);
+  background: var(--primary-subtle);
+  color: var(--text-primary);
   font-weight: 600;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid var(--border-focus);
 }
 
 .nav-item.active::before {
@@ -158,10 +158,15 @@
 .icon-btn {
   font-size: 1.25rem;
   padding: 6px;
+  color: var(--text-primary);
   border-radius: var(--radius-md);
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.icon-btn:hover:not(:disabled) {
+  background: var(--primary-subtle);
 }
 
 .app-content {
@@ -184,10 +189,10 @@
   width: 58px;
   height: 58px;
   border-radius: var(--radius-full);
-  background: #f4f4f5;
-  color: #09090b;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 8px 24px var(--primary-glow);
+  background: var(--primary);
+  color: var(--primary-contrast);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-md);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -199,12 +204,14 @@
 
 .desktop-fab-btn:hover {
   transform: scale(1.08) rotate(90deg);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+  background: var(--primary-hover);
+  box-shadow: var(--shadow-lg);
 }
 
 .desktop-fab-btn.is-open {
   transform: rotate(45deg);
   background: var(--accent-rose);
+  color: #ffffff;
   box-shadow: 0 8px 24px rgba(244, 63, 94, 0.4);
 }
 
@@ -285,14 +292,14 @@
   gap: 16px;
   padding: 14px 16px;
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface-elevated);
   border: 1px solid var(--border-color);
   text-align: left;
   transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .menu-option-btn:hover {
-  background: rgba(255, 255, 255, 0.07);
+  background: var(--bg-surface-hover);
   border-color: var(--border-focus);
   transform: translateY(-2px);
 }
@@ -395,14 +402,15 @@
     width: 48px;
     height: 48px;
     border-radius: var(--radius-full);
-    background: linear-gradient(135deg, var(--primary), var(--accent-purple));
-    color: white;
+    background: var(--primary);
+    color: var(--primary-contrast);
+    border: 1px solid var(--border-color);
     font-size: 1.8rem;
     font-weight: 300;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 14px var(--primary-glow);
+    box-shadow: var(--shadow-md);
     transform: translateY(-14px);
     transition: transform var(--transition-fast);
   }
@@ -410,6 +418,7 @@
   .mobile-fab-btn.is-open {
     transform: translateY(-14px) rotate(45deg);
     background: var(--accent-rose);
+    color: #ffffff;
   }
 }
 
@@ -426,13 +435,13 @@
   width: 36px;
   height: 36px;
   border-radius: var(--radius-sm, 8px);
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-color);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--primary, #f4f4f5);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
   flex-shrink: 0;
 }
 
@@ -443,8 +452,8 @@
   width: 100%;
   padding: 6px 12px;
   border-radius: var(--radius-full);
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-color);
   color: var(--text-secondary);
   font-size: 0.78rem;
   font-weight: 500;
@@ -452,11 +461,16 @@
   transition: all var(--transition-fast);
 }
 
-.sidebar-sync-badge:hover {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.16);
+.sidebar-sync-badge:hover:not(:disabled) {
+  background: var(--bg-surface-hover);
+  border-color: var(--border-focus);
   color: var(--text-primary);
   transform: translateY(-1px);
+}
+
+.sidebar-sync-badge:disabled {
+  cursor: default;
+  opacity: 1;
 }
 
 .sync-status-dot {
@@ -466,6 +480,15 @@
   background: #10b981;
   box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
   flex-shrink: 0;
+}
+
+.sidebar-sync-badge.local-only {
+  color: var(--text-primary);
+}
+
+.sidebar-sync-badge.local-only .sync-status-dot {
+  background: var(--accent-amber);
+  box-shadow: none;
 }
 
 .sidebar-sync-badge.syncing .sync-status-dot {
@@ -492,9 +515,9 @@
   font-size: 0.7rem;
   padding: 1px 6px;
   border-radius: 999px;
-  background: rgba(245, 158, 11, 0.18);
-  border: 1px solid rgba(245, 158, 11, 0.3);
-  color: #fbbf24;
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  color: var(--code-color);
   font-weight: 700;
 }
 
@@ -504,17 +527,37 @@
   gap: 10px;
   padding: 8px 10px;
   margin-bottom: 8px;
-  background: rgba(255, 255, 255, 0.025);
+  background: var(--bg-surface-elevated);
   border-radius: var(--radius-md);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-color);
+}
+
+.sidebar-local-btn {
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.sidebar-local-btn:hover {
+  background: var(--bg-surface-hover);
+  border-color: var(--border-focus);
 }
 
 .user-avatar-initials {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--primary-subtle);
+  border: 1px solid var(--border-color);
   color: var(--text-primary);
   font-size: 0.75rem;
   font-weight: 700;
@@ -576,6 +619,16 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  color: var(--text-primary);
+}
+
+.sync-mobile-btn.local-only {
+  color: var(--accent-amber-text);
+  opacity: 1;
+}
+
+.sync-mobile-btn:disabled {
+  cursor: default;
 }
 
 .sync-mobile-btn.syncing svg {

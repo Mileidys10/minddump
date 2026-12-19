@@ -148,7 +148,7 @@ import { Nota, Espacio } from '../../models';
       border: 1px solid var(--border-color);
     }
     .btn-secondary:hover { background: rgba(255, 255, 255, 0.1); color: var(--text-primary); }
-    .btn-primary { background: var(--primary); color: white; box-shadow: 0 2px 10px var(--primary-glow); }
+    .btn-primary { background: var(--primary); color: var(--primary-contrast); box-shadow: var(--shadow-sm); }
     .btn-primary:hover { background: var(--primary-hover); }
     .btn-danger {
       background: rgba(244, 63, 94, 0.12); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.3);
@@ -181,7 +181,7 @@ export class NotaDetalleModalComponent {
   formatDate(isoString?: string): string {
     if (!isoString) return '';
     const date = new Date(isoString);
-    return date.toLocaleString('es-ES', {
+    return date.toLocaleString('es-CO', {
       day: '2-digit',
       month: 'short',
       year: 'numeric',

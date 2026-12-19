@@ -144,7 +144,7 @@ describe('ConfiguracionComponent (T-11.1 & T-11.2)', () => {
   it('debe mostrar el estado del permiso de notificación y solicitar permiso al pulsar (T-11.1)', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.textContent).toContain('Permisos de Notificación');
-    expect(compiled.textContent).toContain('🟡 Pendiente');
+    expect(compiled.textContent).toContain('Pendiente');
 
     const btn = fixture.nativeElement.querySelector('#btn-solicitar-permiso-notif') as HTMLButtonElement;
     btn.click();
@@ -209,5 +209,22 @@ describe('ConfiguracionComponent (T-11.1 & T-11.2)', () => {
     expect(recordatorioServiceSpy.loadAll).toHaveBeenCalled();
 
     expect(component.mensajeExitoBorrado()).toBeTrue();
+  });
+
+  it('debe mostrar location.origin en la guía, indicador local honesto y ocultar claves Firebase sin Google', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    const urlEl = compiled.querySelector('#app-deploy-url');
+    expect(urlEl?.textContent?.trim()).toBe(window.location.origin);
+    expect(compiled.textContent).not.toContain('minddump-3ec4a');
+
+    const badge = compiled.querySelector('#badge-sync-status');
+    expect(badge?.textContent?.trim()).toBe('Solo en este dispositivo');
+
+    const syncBtn = compiled.querySelector('#btn-sincronizar-ahora') as HTMLButtonElement;
+    expect(syncBtn.disabled).toBeTrue();
+    expect(compiled.querySelector('#sync-local-explanation')).toBeTruthy();
+
+    expect(compiled.querySelector('#btn-toggle-firebase-config')).toBeNull();
+    expect(compiled.querySelector('#section-firebase-keys')).toBeNull();
   });
 });

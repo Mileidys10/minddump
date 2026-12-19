@@ -105,7 +105,7 @@ export class BackupService {
         exito: false,
         totalImportados: 0,
         detalles: { espacios: 0, inbox: 0, notas: 0, tareas: 0, eventos: 0, recordatorios: 0 },
-        mensaje: 'El archivo seleccionado no es un JSON valido.'
+        mensaje: 'El archivo seleccionado no es un JSON válido.'
       };
     }
 
@@ -114,7 +114,7 @@ export class BackupService {
         exito: false,
         totalImportados: 0,
         detalles: { espacios: 0, inbox: 0, notas: 0, tareas: 0, eventos: 0, recordatorios: 0 },
-        mensaje: 'Formato de respaldo incompatible: falta la seccion data.'
+        mensaje: 'Formato de respaldo incompatible: falta la sección data.'
       };
     }
 

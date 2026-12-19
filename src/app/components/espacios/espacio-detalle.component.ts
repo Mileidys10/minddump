@@ -453,8 +453,8 @@ export type TabTipo = 'todo' | 'notas' | 'tareas' | 'eventos';
     }
     .tab-btn:hover { background: rgba(255, 255, 255, 0.1); color: var(--text-primary); }
     .tab-btn.active {
-      background: var(--primary, #6366f1); color: #fff;
-      border-color: var(--primary, #6366f1); box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+      background: var(--primary); color: var(--primary-contrast);
+      border-color: var(--primary); box-shadow: var(--shadow-sm);
     }
     .tab-count { font-size: 0.75rem; opacity: 0.85; }
     .categories-bar {
@@ -546,7 +546,7 @@ export type TabTipo = 'todo' | 'notas' | 'tareas' | 'eventos';
       font-size: 0.88rem; cursor: pointer; transition: all 0.2s; border: none;
       text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
     }
-    .btn-primary { background: #0891b2; color: #fff; }
+    .btn-primary { background: #0e7490; color: #fff; }
     .btn-primary:hover { background: #06b6d4; box-shadow: 0 4px 12px rgba(6, 182, 212, 0.35); }
     .btn-secondary { background: rgba(255, 255, 255, 0.08); color: var(--text-primary); }
     .btn-secondary:hover { background: rgba(255, 255, 255, 0.15); }
@@ -845,7 +845,7 @@ export class EspacioDetalleComponent implements OnInit {
   formatFecha(iso: string): string {
     try {
       const d = new Date(iso);
-      return d.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
+      return d.toLocaleDateString('es-CO', { day: 'numeric', month: 'short', year: 'numeric' });
     } catch {
       return iso;
     }
@@ -855,9 +855,9 @@ export class EspacioDetalleComponent implements OnInit {
     try {
       const dInicio = new Date(inicioIso);
       const dFin = new Date(finIso);
-      const horaIni = dInicio.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
-      const horaFin = dFin.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
-      return `${dInicio.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' })}, ${horaIni} - ${horaFin}`;
+      const horaIni = dInicio.toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' });
+      const horaFin = dFin.toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' });
+      return `${dInicio.toLocaleDateString('es-CO', { day: 'numeric', month: 'short' })}, ${horaIni} - ${horaFin}`;
     } catch {
       return `${inicioIso} - ${finIso}`;
     }

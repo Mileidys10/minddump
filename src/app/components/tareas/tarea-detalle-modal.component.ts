@@ -241,8 +241,8 @@ import { RecordatoriosSeccionComponent } from '../recordatorios/recordatorios-se
       background: rgba(255, 255, 255, 0.08); color: var(--text-secondary);
     }
     .btn-secondary:hover { background: rgba(244, 63, 94, 0.2); color: #fb7185; }
-    .btn-primary { background: var(--primary, #6366f1); color: #fff; }
-    .btn-primary:hover { background: #4f46e5; box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35); }
+    .btn-primary { background: var(--primary); color: var(--primary-contrast); }
+    .btn-primary:hover { background: var(--primary-hover); color: var(--primary-contrast); box-shadow: var(--shadow-sm); }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     @keyframes scaleUp { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
   `]
@@ -296,7 +296,7 @@ export class TareaDetalleModalComponent {
     if (!fechaIso) return '';
     try {
       const d = new Date(fechaIso);
-      return isNaN(d.getTime()) ? '' : d.toLocaleString();
+      return isNaN(d.getTime()) ? '' : d.toLocaleString('es-CO');
     } catch {
       return '';
     }

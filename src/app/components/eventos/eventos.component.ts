@@ -259,7 +259,7 @@ import { EventoDetalleModalComponent } from './evento-detalle-modal.component';
       padding: 10px 18px; border-radius: var(--radius-md, 8px); font-weight: 600;
       font-size: 0.92rem; cursor: pointer; transition: all 0.2s; border: none;
     }
-    .btn-primary { background: #0891b2; color: #fff; }
+    .btn-primary { background: #0e7490; color: #fff; }
     .btn-primary:hover { background: #06b6d4; box-shadow: 0 4px 12px rgba(6, 182, 212, 0.35); }
     .filters-bar {
       padding: 14px 18px; border-radius: var(--radius-lg, 12px);
@@ -401,7 +401,7 @@ export class EventosComponent implements OnInit {
   getMesAbrev(iso: string): string {
     try {
       const d = new Date(iso);
-      return d.toLocaleDateString('es-ES', { month: 'short' });
+      return d.toLocaleDateString('es-CO', { month: 'short' });
     } catch {
       return '';
     }
@@ -419,7 +419,7 @@ export class EventosComponent implements OnInit {
   getHora(iso: string): string {
     try {
       const d = new Date(iso);
-      return d.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+      return d.toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' });
     } catch {
       return '';
     }
@@ -430,14 +430,14 @@ export class EventosComponent implements OnInit {
       const dInicio = new Date(inicioIso);
       const dFin = new Date(finIso);
 
-      const horaIni = dInicio.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
-      const horaFin = dFin.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+      const horaIni = dInicio.toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' });
+      const horaFin = dFin.toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' });
 
       if (dInicio.toDateString() === dFin.toDateString()) {
         return `${horaIni} - ${horaFin}`;
       }
 
-      return `${dInicio.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' })} ${horaIni} → ${dFin.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' })} ${horaFin}`;
+      return `${dInicio.toLocaleDateString('es-CO', { day: 'numeric', month: 'short' })} ${horaIni} → ${dFin.toLocaleDateString('es-CO', { day: 'numeric', month: 'short' })} ${horaFin}`;
     } catch {
       return `${inicioIso} - ${finIso}`;
     }

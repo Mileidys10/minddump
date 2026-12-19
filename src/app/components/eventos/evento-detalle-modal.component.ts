@@ -235,7 +235,7 @@ import { IcsService } from '../../services/ics.service';
     }
     .btn-secondary { background: rgba(255, 255, 255, 0.08); color: var(--text-secondary); }
     .btn-secondary:hover { background: rgba(255, 255, 255, 0.15); color: var(--text-primary); }
-    .btn-primary { background: #0891b2; color: #fff; }
+    .btn-primary { background: #0e7490; color: #fff; }
     .btn-primary:hover { background: #06b6d4; box-shadow: 0 4px 12px rgba(6, 182, 212, 0.35); }
     .btn-danger-outline {
       background: transparent; color: #fb7185;
@@ -309,10 +309,10 @@ export class EventoDetalleModalComponent {
         minute: '2-digit'
       };
 
-      const fechaInicioStr = dInicio.toLocaleDateString('es-ES', opcionesFecha);
-      const horaInicioStr = dInicio.toLocaleTimeString('es-ES', opcionesHora);
-      const fechaFinStr = dFin.toLocaleDateString('es-ES', opcionesFecha);
-      const horaFinStr = dFin.toLocaleTimeString('es-ES', opcionesHora);
+      const fechaInicioStr = dInicio.toLocaleDateString('es-CO', opcionesFecha);
+      const horaInicioStr = dInicio.toLocaleTimeString('es-CO', opcionesHora);
+      const fechaFinStr = dFin.toLocaleDateString('es-CO', opcionesFecha);
+      const horaFinStr = dFin.toLocaleTimeString('es-CO', opcionesHora);
 
       if (fechaInicioStr === fechaFinStr) {
         return `${fechaInicioStr}, ${horaInicioStr} - ${horaFinStr}`;

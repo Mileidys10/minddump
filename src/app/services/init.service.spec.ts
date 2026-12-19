@@ -123,5 +123,38 @@ describe('AppInitService & EspacioService (T-01.4 Reglas de Espacio Útiles)', (
     expect(espaciosFinales.length).toBe(1);
     expect(espaciosFinales[0].nombre).toBe(UTILES_ESPACIO_NOMBRE);
   });
+
+  it('debe precargar datos realistas en Modo Demo y aislarlos del Modo Local', async () => {
+    localStorage.removeItem('minddump_demo_cleared');
+    dbService.setMode('demo');
+    await Promise.all([
+      dbService.espacios.clear(),
+      dbService.inbox.clear(),
+      dbService.notas.clear(),
+      dbService.tareas.clear(),
+      dbService.eventos.clear(),
+      dbService.recordatorios.clear()
+    ]);
+
+    await initService.init();
+
+    expect(await dbService.inbox.count()).toBe(4);
+    expect(await dbService.notas.count()).toBe(3);
+    expect(await dbService.tareas.count()).toBe(3);
+    expect(await dbService.eventos.count()).toBe(2);
+
+    await dbService.inbox.add({
+      titulo: 'Idea exclusiva de Demo',
+      organizado: false,
+      fechaCreacion: new Date().toISOString()
+    });
+    expect(await dbService.inbox.count()).toBe(5);
+
+    dbService.setMode('local');
+    expect(await dbService.inbox.count()).toBe(0);
+    expect(await dbService.notas.count()).toBe(0);
+    expect(await dbService.tareas.count()).toBe(0);
+    expect(await dbService.eventos.count()).toBe(0);
+  });
 });
 

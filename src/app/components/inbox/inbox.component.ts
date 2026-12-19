@@ -42,7 +42,7 @@ import { TareaCreateDto } from '../../repositories/tarea.repository';
           id="btn-nueva-captura-inbox"
           (click)="openCreateModal()"
         >
-          <span class="btn-icon">➕</span>
+          <span class="btn-icon" aria-hidden="true">+</span>
           Nueva Captura
         </button>
       </header>
@@ -62,7 +62,7 @@ import { TareaCreateDto } from '../../repositories/tarea.repository';
 
                 <div class="card-meta">
                   <span class="item-date" title="Fecha de captura">
-                    📅 {{ formatFecha(item.fechaCreacion) }}
+                    Capturado: {{ formatFecha(item.fechaCreacion) }}
                   </span>
                 </div>
               </div>
@@ -114,7 +114,7 @@ import { TareaCreateDto } from '../../repositories/tarea.repository';
             id="btn-empty-capturar"
             (click)="openCreateModal()"
           >
-            ➕ Capturar una idea
+            + Capturar una idea
           </button>
         </div>
       }
@@ -155,22 +155,22 @@ import { TareaCreateDto } from '../../repositories/tarea.repository';
     .badge {
       display: inline-block; font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
       letter-spacing: 0.05em; padding: 4px 10px; border-radius: var(--radius-full);
-      background: rgba(99, 102, 241, 0.15); color: #818cf8;
+      background: rgba(99, 102, 241, 0.14); color: var(--accent-indigo-text);
     }
     .count-badge {
       font-size: 0.8rem; font-weight: 600; color: var(--text-secondary);
-      background: rgba(255, 255, 255, 0.06); padding: 3px 10px; border-radius: 999px;
+      background: var(--bg-surface-elevated); padding: 3px 10px; border-radius: 999px;
       border: 1px solid var(--border-color);
     }
     .view-title { font-size: 2rem; font-weight: 700; color: var(--text-primary); margin: 0; }
     .view-subtitle { color: var(--text-secondary); margin-top: 6px; font-size: 0.95rem; }
     .btn-primary-action {
       display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px;
-      background: var(--primary, #6366f1); color: #fff; border: none;
+      background: var(--primary); color: var(--primary-contrast); border: 1px solid var(--primary);
       border-radius: var(--radius-md, 8px); font-weight: 600; font-size: 0.95rem;
-      cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+      cursor: pointer; transition: all 0.2s; box-shadow: var(--shadow-sm);
     }
-    .btn-primary-action:hover { background: #4f46e5; transform: translateY(-1px); }
+    .btn-primary-action:hover { background: var(--primary-hover); color: var(--primary-contrast); transform: translateY(-1px); }
     .inbox-list { display: flex; flex-direction: column; gap: 12px; }
     .inbox-card {
       display: flex; justify-content: space-between; align-items: center;
@@ -196,15 +196,15 @@ import { TareaCreateDto } from '../../repositories/tarea.repository';
       cursor: pointer; transition: all 0.2s; border: 1px solid var(--border-color);
     }
     .convert-btn {
-      background: rgba(99, 102, 241, 0.15); color: #818cf8; border-color: rgba(99, 102, 241, 0.3);
+      background: rgba(99, 102, 241, 0.14); color: var(--accent-indigo-text); border-color: rgba(99, 102, 241, 0.35);
     }
     .convert-btn:hover {
-      background: var(--primary, #6366f1); color: #fff;
+      background: var(--primary); color: var(--primary-contrast); border-color: var(--primary);
     }
-    .edit-btn { background: rgba(255, 255, 255, 0.05); color: var(--text-secondary); }
-    .edit-btn:hover { background: rgba(255, 255, 255, 0.15); color: var(--text-primary); }
-    .delete-btn { background: rgba(255, 255, 255, 0.05); color: var(--text-secondary); }
-    .delete-btn:hover { background: rgba(244, 63, 94, 0.2); color: #fb7185; border-color: rgba(244, 63, 94, 0.3); }
+    .edit-btn { background: var(--bg-surface-elevated); color: var(--text-primary); }
+    .edit-btn:hover { background: var(--bg-surface-hover); color: var(--text-primary); }
+    .delete-btn { background: var(--bg-surface-elevated); color: var(--text-primary); }
+    .delete-btn:hover { background: var(--accent-terracotta-subtle); color: var(--accent-rose-text); border-color: rgba(244, 63, 94, 0.35); }
     .empty-state {
       padding: 60px 24px; text-align: center; border-radius: var(--radius-lg);
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
@@ -213,11 +213,11 @@ import { TareaCreateDto } from '../../repositories/tarea.repository';
     .empty-state h3 { font-size: 1.25rem; font-weight: 600; margin: 0; }
     .empty-state p { color: var(--text-secondary); max-width: 440px; font-size: 0.95rem; margin: 0; }
     .btn-empty-action {
-      margin-top: 8px; padding: 10px 20px; background: rgba(99, 102, 241, 0.15);
-      border: 1px solid rgba(99, 102, 241, 0.3); border-radius: var(--radius-md);
-      color: #818cf8; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: all 0.2s;
+      margin-top: 8px; padding: 10px 20px; background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-color); border-radius: var(--radius-md);
+      color: var(--accent-indigo-text); font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: all 0.2s;
     }
-    .btn-empty-action:hover { background: rgba(99, 102, 241, 0.25); color: #a5b4fc; }
+    .btn-empty-action:hover { background: var(--bg-surface-hover); color: var(--text-primary); }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
   `]
 })
@@ -243,7 +243,13 @@ export class InboxComponent implements OnInit {
     if (!fechaIso) return '';
     try {
       const d = new Date(fechaIso);
-      return isNaN(d.getTime()) ? '' : d.toLocaleString();
+      return isNaN(d.getTime()) ? '' : d.toLocaleString('es-CO', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
     } catch {
       return '';
     }

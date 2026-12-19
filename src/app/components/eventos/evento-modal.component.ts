@@ -281,7 +281,7 @@ function fechasCoherentesValidator(group: AbstractControl): ValidationErrors | n
     }
     .btn-secondary { background: rgba(255, 255, 255, 0.08); color: var(--text-secondary); }
     .btn-secondary:hover { background: rgba(255, 255, 255, 0.15); color: var(--text-primary); }
-    .btn-primary { background: #0891b2; color: #fff; }
+    .btn-primary { background: #0e7490; color: #fff; }
     .btn-primary:hover:not(:disabled) {
       background: #06b6d4; box-shadow: 0 4px 12px rgba(6, 182, 212, 0.35);
     }

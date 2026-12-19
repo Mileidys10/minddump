@@ -354,11 +354,11 @@ import { TareaCreateDto } from '../../repositories/tarea.repository';
     .space-select:focus { border-color: var(--primary, #6366f1); box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25); }
     .btn-primary-action {
       display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px;
-      background: var(--primary, #6366f1); color: #fff; border: none;
+      background: var(--primary); color: var(--primary-contrast); border: none;
       border-radius: var(--radius-md, 8px); font-weight: 600; font-size: 0.95rem;
       cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
     }
-    .btn-primary-action:hover { background: #4f46e5; transform: translateY(-1px); }
+    .btn-primary-action:hover { background: var(--primary-hover); color: var(--primary-contrast); transform: translateY(-1px); }
     .category-nav {
       display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px;
     }
@@ -368,7 +368,7 @@ import { TareaCreateDto } from '../../repositories/tarea.repository';
       border: 1px solid var(--border-color); cursor: pointer; transition: all 0.2s; white-space: nowrap;
     }
     .cat-chip:hover { background: rgba(255, 255, 255, 0.1); color: var(--text-primary); }
-    .cat-chip.active { background: var(--primary, #6366f1); color: #fff; border-color: var(--primary, #6366f1); }
+    .cat-chip.active { background: var(--primary); color: var(--primary-contrast); border-color: var(--primary); }
     .tasks-section { display: flex; flex-direction: column; gap: 16px; margin-top: 8px; }
     .section-header {
       display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;
@@ -380,7 +380,7 @@ import { TareaCreateDto } from '../../repositories/tarea.repository';
     }
     .count-badge {
       font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
-      background: var(--primary, #6366f1); color: #fff;
+      background: var(--primary); color: var(--primary-contrast);
     }
     .count-badge.muted { background: rgba(255, 255, 255, 0.15); color: var(--text-secondary); }
     .section-hint { font-size: 0.8rem; color: var(--text-muted, #94a3b8); }
@@ -551,7 +551,7 @@ export class TareasComponent implements OnInit {
     if (!fechaIso) return '';
     try {
       const d = new Date(fechaIso);
-      return isNaN(d.getTime()) ? '' : d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+      return isNaN(d.getTime()) ? '' : d.toLocaleDateString('es-CO', { month: 'short', day: 'numeric' });
     } catch {
       return '';
     }

@@ -53,13 +53,12 @@ describe('FirestoreSyncService (C-03 & E-12)', () => {
     expect(syncService.pendingCount()).toBeGreaterThanOrEqual(1);
   });
 
-  it('debe completar syncAll exitosamente en modo demo/offline', async () => {
+  it('no debe simular sincronización en la nube en modo demo o local', async () => {
     authService.loginAsDemo();
 
     const resultado = await syncService.syncAll();
-    expect(resultado).toBeTrue();
-    expect(syncService.syncStatus()).toBe('synced');
-    expect(syncService.lastSyncTime()).toBeTruthy();
+    expect(resultado).toBeFalse();
+    expect(syncService.syncStatus()).toBe('idle');
     expect(syncService.pendingCount()).toBe(0);
   });
 

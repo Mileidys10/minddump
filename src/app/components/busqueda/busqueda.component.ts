@@ -28,7 +28,7 @@ import { TareaCreateDto } from '../../repositories/tarea.repository';
     <div class="view-container" id="view-busqueda">
       <header class="view-header">
         <div>
-          <span class="badge">Omnipresente (P-08)</span>
+          <span class="badge">Búsqueda global</span>
           <h1 class="view-title">Búsqueda Global</h1>
           <p class="view-subtitle">Encuentra notas, tareas y elementos sin clasificar en todo tu segundo cerebro.</p>
         </div>
@@ -330,7 +330,7 @@ import { TareaCreateDto } from '../../repositories/tarea.repository';
       transition: all 0.2s;
     }
     .tipo-tab.active {
-      background: var(--primary, #6366f1); color: #fff; box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+      background: var(--primary); color: var(--primary-contrast); box-shadow: var(--shadow-sm);
     }
     .filter-section { display: flex; align-items: center; gap: 10px; overflow: hidden; }
     .filter-label { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); white-space: nowrap; }
@@ -351,7 +351,7 @@ import { TareaCreateDto } from '../../repositories/tarea.repository';
     .dot { width: 8px; height: 8px; border-radius: 50%; }
     .results-header { margin-top: 4px; }
     .results-count { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
-    .results-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+    .results-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; }
     .result-card {
       padding: 16px; border-radius: var(--radius-md, 12px); border: 1px solid var(--border-color);
       display: flex; flex-direction: column; gap: 10px; cursor: pointer; transition: all 0.2s;
@@ -571,7 +571,7 @@ export class BusquedaComponent implements OnInit {
     if (!fechaIso) return '';
     try {
       const d = new Date(fechaIso);
-      return isNaN(d.getTime()) ? '' : d.toLocaleDateString('es-ES');
+      return isNaN(d.getTime()) ? '' : d.toLocaleDateString('es-CO');
     } catch {
       return '';
     }
